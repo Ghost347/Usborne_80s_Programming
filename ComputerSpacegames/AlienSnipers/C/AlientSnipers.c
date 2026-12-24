@@ -2,10 +2,12 @@
 #define _CRT_SECURE_NO_WARNINGS
 #endif
 #include <stdlib.h>
+#include <time.h>
 #include <conio.h>
 #include <stdio.h>
 int main()
 {
+	srand((unsigned int)time(NULL));
 	printf("\033[2J\033[H");
 	fflush(stdout);
 	printf("ALIEN SNIPERS\n");
@@ -22,15 +24,13 @@ int main()
 		}
 	}
 	int S = 0;
-	char I_str =0;
-	char L_str = 0;
+	char I_str;
 	for (int G = 1; G <= 10; G++)
 	{
 		// line 81
 		int RANGES = 26 - D;
 		// line 90
-		int letter = rand() % RANGES;
-		L_str = (char)(letter +64);
+		char L_str = (char)((rand() % (RANGES)+64));
 		// line 100
 		int N = (rand() % (D)+1);
 		// line 110
@@ -42,14 +42,10 @@ int main()
 		printf("%c  %d\n", L_str, N);
 		// line 140
 		int exit_to_190 = 0;
-		I_str = 0;
-		for (int I = 1; I <= 20000000 + D * 5; I++)
+		for (int I = 1; I <= 2000000 + D * 5; I++)
 		{
 			// line 150
-			if (_kbhit())
-			{
-				I_str = _getch();
-			}
+			I_str = (_kbhit() ? (char)_getch() : 0);
 			// line 160
 			if (I_str != 0)
 			{
@@ -65,7 +61,6 @@ int main()
 			{
 				S = S + 1;
 			}
-			exit_to_190 = 0;
 		}
 		// line 200
 	}
