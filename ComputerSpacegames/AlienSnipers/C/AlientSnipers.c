@@ -42,7 +42,7 @@ int main()
 		printf("%c  %d\n", L_str, N);
 		// line 140
 		int exit_to_190 = 0;
-		for (int I = 1; I <= 2000000 + D * 5; I++)
+		for (int I = 1; I <= 200000 + D * 5; I++)
 		{
 			// line 150
 			I_str = (_kbhit() ? (char)_getch() : 0);
