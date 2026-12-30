@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="AsteroidBelt.vcxproj" Id="686833dc-3fa9-439f-85aa-c6d68a16cfd2" />
+</Solution>
