@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="BugEyes.vcxproj" Id="adc73214-2ca9-4ceb-9239-b5dac9d1fc36" />
+</Solution>
