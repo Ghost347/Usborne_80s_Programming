@@ -6,125 +6,183 @@
 #include <algorithm>
 #include <chrono>
 #include <thread>
-
+int I = 0;
+int R = 0;
+std::string R_str = "";
+int RESULT = 0;
+int S = 0;
 class Program
 {
-	// Declared and defined in one place
-	inline static int scoreCountOfBugsSquashed = 0;
-
 public:
-	static void Position1()
+	static void Main()
 	{
+		I = 0;
+		int J = 0;
+		R = 0;
+		R_str = "";
+		RESULT = 0;
+		std::cout << "BUG EYES" << std::endl;
+		S = 0;
+		for (int T = 1; T <= 10; T++)
+		{
+			// line 40
+			MainGame();
+			// line 160
+		}
+		std::cout << "YOU BLASTED " << S << " BUGS" << std::endl;
+		exit(0);
 	}
 
-	static void Position2()
+	// MAIN GAME
+	static void MainGame()
 	{
-		Right();
+		GameStart();
+		GameTest();
 	}
-	static void Position3()
+
+	// GAME START
+	static void GameStart()
 	{
+		R = (std::rand() % (4) + 1);
+		std::cout << "\033[2J\033[H";
+		std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<long long>(((static_cast<double>(std::rand()) / RAND_MAX) * 30 + 20))));
+		Position();
+		std::cout << "OO" << std::endl;
+	}
+
+	// POSITION
+	static void Position()
+	{
+		switch (R)
+		{
+		case 1:
+			LeftTop();
+			break;
+		case 2:
+			LeftRight();
+			break;
+		case 3:
+			BottomRight();
+			break;
+		case 4:
+			BottomLeft();
+			break;
+		}
+	}
+
+	// LEFT TOP
+	static void LeftTop()
+	{
+		std::cout << "\033[2J\033[H";
+	}
+
+
+	// LEFT RIGHT
+	static void LeftRight()
+	{
+		std::cout << "\033[2J\033[H";
+		Left();
+	}
+
+	// BOTTOM LEFT
+	static void BottomLeft()
+	{
+		std::cout << "\033[2J\033[H";
 		Down();
-		Right();
 	}
 
-
-	static void Position4()
+	// BOTTOM RIGHT
+	static void BottomRight()
 	{
+		std::cout << "\033[2J\033[H";
 		Down();
+		Left();
 	}
 
-	static void Right()
+	// LEFT
+	static void Left()
 	{
-		std::cout << std::string(75, ' ');
-	}
-
-	static void Down()
-	{
-		for (int level = 1; level <= 20; level++)
 		{
 			std::cout << std::endl;
 		}
+		std::cout << std::string(69, ' ');
 	}
 
-	static void Position(int computerChoice)
+	// DOWN
+	static void Down()
 	{
-		system("cls");
-		switch (computerChoice)
+		I = 1;
+		while (I <= 20)
 		{
-		case 1:
-			Position1();
-			break;
-		case 2:
-			Position2();
-			break;
-		case 3:
-			Position3();
-			break;
-		case 4:
-			Position4();
-			break;
+			// line 830
+			std::cout << std::endl;
+			// line 840
+			I = I + 1;
 		}
 	}
 
-	static void Blink(int computerChoice, std::string message)
+	// GAME TEST
+	static void GameTest()
 	{
-		Position(computerChoice);
-		// line 90
-		std::cout << message << std::endl;
-		// line 50
-	}
-
-	static void Main()
-	{
-		int computerChoice = 0;
-		std::string keyPressed = "";
-		int userChoice = 0;
-		std::cout << "BUG EYES" << std::endl;
-		scoreCountOfBugsSquashed = 0;
-		for (int gameCount = 1; gameCount <= 10; gameCount++)
+		GetKey();
+		if (RESULT == R)
 		{
-			computerChoice = (std::rand() % (4) + 1);
-			Blink(computerChoice, "OO");
-			std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<long long>(((static_cast<double>(std::rand()) / RAND_MAX) * 30 + 20))));
-			// line 100
-			int Waits = 1;
-			while (Waits <= 100000)
-			{
-				// line 110
-				keyPressed = (_kbhit() ? std::string(1, static_cast<char>(_getch())) : std::string());
-				// line 120
-				if (keyPressed != "")
-				{
-					break;
-				}
-				// line 130
-				Waits = Waits + 1;
-			}
-			// line 140
-			userChoice = static_cast<int>(static_cast<unsigned char>((keyPressed)[0])) - 48;
-			// line 145
-			if (userChoice == computerChoice)
-			{
-				// line 150
-				scoreCountOfBugsSquashed = scoreCountOfBugsSquashed + 1;
-				// line 160
-				Blink(computerChoice, "*");
-				std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<long long>(1000)));
-			}
-			else 
-			{
-				Blink(computerChoice, "||");
-				std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<long long>(500)));
-				std::cout << "YOU MISSED THE BUG" << std::endl;
-				std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<long long>(500)));
-			}
-
-			// line 210
+			Hit();
 		}
-		std::cout << "YOU BLASTED " << scoreCountOfBugsSquashed << " BUGS" << std::endl;
-		exit(0);
+		else
+		{
+			Missed();
+		}
 	}
+
+	// GET KEY
+	static void GetKey()
+	{
+		I = 1;
+		while (I <= 100000)
+		{
+			// line 10420
+			R_str = (_kbhit() ? std::string(1, static_cast<char>(_getch())) : std::string());
+			// line 10430
+			if (R_str != "")
+			{
+				break;
+			}
+			// line 10440
+			std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<long long>(10)));
+			// line 10460
+			I = I + 1;
+		}
+		RESULT = static_cast<int>(static_cast<unsigned char>((R_str)[0])) - 48;
+	}
+
+	// HIT
+	static void Hit()
+	{
+		Position();
+		std::cout << "*" << std::endl;
+		S = S + 1;
+		Wait();
+	}
+
+	// MISSED
+	static void Missed()
+	{
+		Position();
+		std::cout << "||" << std::endl;
+		Wait();
+		Position();
+		std::cout << "MISSED" << std::endl;
+	}
+
+	// WAIT
+	static void Wait()
+	{
+		std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<long long>(500)));
+	}
+
 };
+
 int main()
 {
 	std::srand(static_cast<unsigned int>(std::time(nullptr)));
