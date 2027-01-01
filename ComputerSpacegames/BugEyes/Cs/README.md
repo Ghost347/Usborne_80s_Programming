@@ -12,7 +12,6 @@ Source presence describes the repository layout; it does not establish build suc
 
 - [BugEyes.csproj](BugEyes.csproj): .NET project targeting `net10.0`.
   Output type: `Exe`.
-- [Root Directory.Build.props](../../../Directory.Build.props) adds the shared `Common` project reference; other MSBuild imports and conditions can affect evaluated settings.
 
 ### Child folders
 
